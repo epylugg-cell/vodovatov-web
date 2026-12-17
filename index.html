@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vodovatov Web — сайты и ИИ-агенты</title>
+<meta name="description" content="Мини-студия Vodovatov Web. Сайты и ИИ-агенты: лендинги, каталоги, интернет-магазины, интеграции.">
+<style>
+  :root{
+    --bg0:#0a0b0d; --bg1:#0e1013;
+    --ink:#f4f6f2; --muted:#aeb6ad;
+    --gold:#f2c14e; --glow:rgba(242,193,78,.15); --glow-strong:rgba(242,193,78,.35);
+    --line:rgba(255,255,255,.08); --line-soft:rgba(255,255,255,.05);
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);color:var(--ink);line-height:1.6;font-weight:400;
+    background:radial-gradient(1100px 720px at 80% 0%,rgba(242,193,78,.12),transparent 60%),
+               linear-gradient(160deg,#0e1013,#0a0b0d 72%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:54px 54px;}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-weight:800;letter-spacing:2.5px;font-size:12px;text-transform:uppercase}
+  .eyebrow .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);flex-shrink:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:#0e1013;font-weight:800;font-size:15px;padding:16px 30px;border-radius:14px;box-shadow:0 0 26px rgba(242,193,78,.28);transition:.18s;border:none;cursor:pointer;font-family:var(--sans)}
+  .btn:hover{background:#ffd66e;transform:translateY(-1px);box-shadow:0 0 34px rgba(242,193,78,.42)}
+  .btn-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:700;font-size:15px;padding:15px 28px;border-radius:14px;border:1px solid rgba(255,255,255,.16);transition:.18s;background:transparent}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  header{position:sticky;top:0;z-index:60;background:rgba(10,11,13,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:800}
+  .logo-mark{width:36px;height:36px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(242,193,78,.3))}
+  .logo-text{font-size:18px;letter-spacing:-.02em;line-height:1}
+  .logo-text span{color:var(--gold)}
+  .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:11px;background:transparent;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.15s}
+  .burger:hover{border-color:var(--gold)}
+  .burger span{display:block;height:2px;width:100%;background:var(--ink);border-radius:2px;transition:.25s}
+  .burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.active span:nth-child(2){opacity:0}
+  .burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu{display:none;position:absolute;top:68px;left:0;right:0;background:rgba(10,11,13,.98);border-bottom:1px solid var(--line-soft);padding:10px 0}
+  .menu.open{display:block}
+  .menu a{display:block;padding:14px 28px;font-size:15px;font-weight:600;color:var(--muted);transition:.15s}
+  .menu a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+
+  .hero{padding:96px 0 64px}
+  .hero .eyebrow{margin-bottom:26px}
+  .hero h1{font-size:clamp(40px,6.4vw,74px);line-height:1.04;letter-spacing:-1.6px;font-weight:800;max-width:15ch}
+  .hero h1 span{color:var(--gold)}
+  .hero .lead{font-size:18px;color:var(--muted);max-width:54ch;margin:28px 0 34px;line-height:1.55}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:56px;margin-top:56px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:34px}
+  .stat .n{font-size:42px;font-weight:800;color:var(--gold);line-height:1;text-shadow:0 0 30px rgba(242,193,78,.3)}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:8px;letter-spacing:.03em}
+
+  section{padding:72px 0}
+  .sec-head{margin-bottom:38px}
+  .sec-head .eyebrow{margin-bottom:16px}
+  .sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.6px;line-height:1.1}
+  .sec-head p{color:var(--muted);margin-top:14px;max-width:60ch;font-size:16px}
+
+  .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .plan{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
+  .plan .name{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .plan .desc{font-size:13px;color:var(--muted);margin:12px 0 20px;line-height:1.5;flex:1}
+  .plan .price{font-weight:800;font-size:24px;color:var(--gold)}
+  .plan .unit{font-size:12px;color:var(--muted);margin-top:2px}
+  .plan.featured{border-color:rgba(242,193,78,.5);box-shadow:0 0 34px rgba(242,193,78,.12)}
+  .plan-btn{display:inline-flex;align-items:center;gap:6px;align-self:flex-end;margin-top:14px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;transition:.15s;font-family:var(--sans);white-space:nowrap}
+  .plan-btn .arr{font-size:11px;line-height:1}
+  .plan-btn:hover{color:var(--gold);border-color:var(--gold)}
+  .plan.featured .plan-btn{background:var(--gold);color:#0e1013;border-color:var(--gold)}
+  .plan.featured .plan-btn:hover{background:transparent;color:var(--gold)}
+  .pricing-cta{margin-top:28px}
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(6,7,9,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal[hidden]{display:none}
+  .modal-box{position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--bg1);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+  .modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;transition:.15s}
+  .modal-close:hover{color:var(--ink);border-color:var(--gold)}
+  .m-title{font-size:22px;font-weight:800;margin:14px 0 8px;padding-right:30px}
+  .m-price{font-size:24px;font-weight:800;color:var(--gold);margin-bottom:22px}
+  .m-price span{font-size:14px;color:var(--muted);font-weight:600}
+  .m-sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:800;margin:22px 0 12px}
+  .m-list{list-style:none;margin:0;padding:0}
+  .m-list li{padding:9px 0 9px 26px;position:relative;font-size:14px;line-height:1.5;color:var(--ink);border-bottom:1px solid var(--line-soft)}
+  .m-list li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:800}
+  .m-steps{margin:0;padding-left:22px}
+  .m-steps li{padding:6px 0;font-size:14px;line-height:1.5;color:var(--ink)}
+  .m-steps li::marker{color:var(--gold);font-weight:800}
+  .m-cta{margin-top:24px;width:100%;justify-content:center}
+
+  .included{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .inc{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .inc .tick{color:var(--gold);font-weight:800;font-size:20px;line-height:1.4;flex-shrink:0}
+  .inc h3{font-size:16px;font-weight:800;margin-bottom:4px;letter-spacing:-.01em}
+  .inc p{font-size:13.5px;color:var(--muted);line-height:1.5}
+  .agents{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .agent-item{background:linear-gradient(160deg,rgba(242,193,78,.07),rgba(242,193,78,0) 55%),rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .agent-item .mark{color:var(--gold);font-weight:800;font-size:22px;line-height:1}
+  .agent-item h3{font-size:17px;font-weight:800;margin:16px 0 8px;letter-spacing:-.01em}
+  .agent-item p{font-size:14px;color:var(--muted);line-height:1.55}
+  .agent-channels{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+  .agent-channels .lbl{color:var(--muted);font-size:13px;margin-right:4px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);font-size:13px;font-weight:600}
+  .chip .d{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(242,193,78,.6)}
+  .agent-cta{margin-top:28px;display:flex;justify-content:center}
+
+  .why{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .why-item{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .why-item .n{font-weight:800;font-size:22px;color:var(--gold);line-height:1.2;flex-shrink:0;min-width:34px}
+  .why-item h3{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+  .why-item p{font-size:14px;color:var(--muted);line-height:1.5}
+
+  .guar{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .guar-item{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .guar-item .badge{display:inline-block;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+  .guar-item h3{font-size:18px;font-weight:800;margin-bottom:10px;letter-spacing:-.02em}
+  .guar-item p{font-size:14px;color:var(--muted);line-height:1.55}
+
+  .work-empty{background:rgba(255,255,255,.02);border:1px dashed rgba(242,193,78,.35);border-radius:16px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .work-empty h3{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .work-empty p{color:var(--muted);font-size:15px;max-width:48ch;margin-top:10px}
+
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .step{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .step .n{font-weight:800;font-size:30px;color:var(--gold);line-height:1;text-shadow:0 0 20px rgba(242,193,78,.3)}
+  .step h3{font-size:17px;font-weight:800;margin:16px 0 8px;letter-spacing:-.01em}
+  .step p{font-size:13.5px;color:var(--muted);line-height:1.5}
+
+  .faq-list{display:flex;flex-direction:column;gap:12px}
+  details{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  summary{list-style:none;cursor:pointer;padding:22px 26px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-weight:800;color:var(--gold);font-size:22px;transition:.2s;flex-shrink:0}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 26px 24px;color:var(--muted);font-size:15px;line-height:1.6;max-width:80ch}
+
+  .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+  .contact h2{font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-.5px;margin-bottom:14px}
+  .contact .lead{color:var(--muted);font-size:16px;margin-bottom:28px;max-width:50ch}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .field input,.field textarea{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--ink);padding:15px 18px;font-family:var(--sans);font-size:15px;border-radius:12px;outline:none;transition:.18s}
+  .field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.1)}
+  .field textarea{min-height:120px;resize:vertical}
+  .contact .btn{width:100%}
+  .form-hint{margin-top:14px;font-size:13px;color:var(--muted)}
+  .form-hint a{color:var(--gold);font-weight:700}
+  .agree{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);line-height:1.4;margin:2px 0 18px;cursor:pointer}
+  .agree input{width:16px;height:16px;margin-top:2px;flex-shrink:0;accent-color:var(--gold);cursor:pointer}
+  .direct{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .direct h4{font-size:17px;font-weight:800;margin-bottom:18px}
+  .direct-row{padding:14px 0;border-bottom:1px solid var(--line-soft)}
+  .direct-row:last-child{border-bottom:none}
+  .direct-row .lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .direct-row a{font-size:16px;font-weight:700;color:var(--ink)}
+  .direct-row a:hover{color:var(--gold)}
+
+  footer{border-top:1px solid var(--line-soft);padding:40px 0;margin-top:40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .foot .logo{font-size:17px}
+  .foot .muted{font-size:13px;color:var(--muted)}
+
+  @media (max-width:960px){
+    .pricing{grid-template-columns:1fr 1fr}
+    .included{grid-template-columns:1fr}
+    .agents{grid-template-columns:1fr}
+    .why{grid-template-columns:1fr}
+    .guar{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .contact{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .pricing{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .hero-stats{gap:32px}
+    .stat .n{font-size:34px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><img class="logo-mark" src="logo.png" alt="Vodovatov Web"><span class="logo-text">Vodovatov<span>Web</span></span></a>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="menu" id="menu">
+    <a href="#pricing">Прайс-лист</a>
+    <a href="#included">Что входит в цену</a>
+    <a href="#agents">ИИ-агенты</a>
+    <a href="#why">Почему я</a>
+    <a href="#guarantees">Гарантии</a>
+    <a href="#work">Работы</a>
+    <a href="#process">Процесс</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Оставить заявку</a>
+  </nav>
+</header>
+
+<div class="wrap" id="top">
+  <div class="hero">
+    <div class="eyebrow"><span class="dot"></span>Веб-разработка · Мини-студия</div>
+    <h1>Сайт, который приводит клиентов. <span>А не просто висит.</span></h1>
+    <p class="lead">Разрабатываю сайты и ИИ-агентов. С готовым демо до предоплаты.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#contact">Оставить заявку →</a>
+      <a class="btn-ghost" href="#pricing">Смотреть цены</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="n">от 6 500 ₽</div><div class="l">стоимость лендинга</div></div>
+      <div class="stat"><div class="n">7 дней</div><div class="l">срок сдачи</div></div>
+      <div class="stat"><div class="n">договор</div><div class="l">работаю официально</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>01 · Прайс-лист</div>
+      <h2>Прайс-лист</h2>
+      <p>Точную стоимость называю после короткого брифа — до предоплаты. Ниже — ориентировочные цены.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan"><div class="name">Лендинг · визитка</div><div class="desc">О бизнесе, услугах, контактах. Форма заявки, адаптив, базовое SEO.</div><div class="price">6 500 ₽</div><div class="unit">за проект</div><button class="plan-btn" data-plan="1">Что входит в цену<span class="arr">→</span></button></div>
+      <div class="plan"><div class="name">Каталог-витрина</div><div class="desc">Каталог товаров или услуг с фото, ценами и заявкой. Без онлайн-оплаты.</div><div class="price">23 500 ₽</div><div class="unit">за проект</div><button class="plan-btn" data-plan="2">Что входит в цену<span class="arr">→</span></button></div>
+      <div class="plan featured"><div class="name">Интернет-магазин</div><div class="desc">Корзина, онлайн-оплата, доставка, личный кабинет покупателя.</div><div class="price">от 50 000 ₽</div><div class="unit">за проект</div><button class="plan-btn" data-plan="3">Что входит в цену<span class="arr">→</span></button></div>
+      <div class="plan"><div class="name">ИИ-агент · интеграция</div><div class="desc">Автоответы, обработка заявок, связка с CRM и мессенджерами.</div><div class="price">от 100 000 ₽</div><div class="unit">за проект</div><button class="plan-btn" data-plan="4">Что входит в цену<span class="arr">→</span></button></div>
+    </div>
+    <div class="pricing-cta">
+      <a class="btn" href="#contact">Оставить заявку ↓</a>
+    </div>
+  </div>
+</section>
+
+<section id="included">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>02 · Что входит в цену</div>
+      <h2>Что входит в каждый проект</h2>
+      <p>Это база каждого проекта. Дополнительные опции обсуждаем на брифе.</p>
+    </div>
+    <div class="included">
+      <div class="inc"><div class="tick">✓</div><div><h3>Дизайн под бренд</h3><p>Индивидуальный стиль, цвета и шрифты — под ваш бренд, без шаблонов.</p></div></div>
+      <div class="inc"><div class="tick">✓</div><div><h3>Адаптив</h3><p>Одинаково хорошо выглядит на телефоне, планшете и компьютере.</p></div></div>
+      <div class="inc"><div class="tick">✓</div><div><h3>Базовое SEO</h3><p>Заголовки, мета-теги, быстрая загрузка — чтобы вас находили в поиске.</p></div></div>
+      <div class="inc"><div class="tick">✓</div><div><h3>Форма заявки</h3><p>Кнопки связи и форма, чтобы клиент обращался сразу, а не искал контакт.</p></div></div>
+      <div class="inc"><div class="tick">✓</div><div><h3>Домен и хостинг</h3><p>Настраиваю и подключаю сам. Домен оформляется на вас — это ваш актив.</p></div></div>
+      <div class="inc"><div class="tick">✓</div><div><h3>Правки в процессе</h3><p>Согласовываем каждый этап — без сюрпризов в конце.</p></div></div>
+      <div class="inc"><div class="tick">✓</div><div><h3>Обучение</h3><p>Покажу, как самостоятельно менять тексты и фото — без программиста.</p></div></div>
+      <div class="inc"><div class="tick">✓</div><div><h3>Запуск и проверка</h3><p>Выкладываю и проверяю на всех устройствах до передачи.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="agents">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>03 · ИИ-агенты</div>
+      <h2>Агент, который отвечает и продаёт за вас</h2>
+      <p>Не шаблонный бот, а обученный под ваш бизнес помощник. Берёт на себя общение с клиентами там, где вам удобно.</p>
+    </div>
+    <div class="agents">
+      <div class="agent-item"><div class="mark">→</div><h3>Отвечает клиентам сам</h3><p>Ведёт диалог как ваш менеджер: отвечает на вопросы, обрабатывает возражения, доводит до заявки. Без заученных фраз.</p></div>
+      <div class="agent-item"><div class="mark">→</div><h3>Интеграция с CRM</h3><p>Сам заводит клиента, обновляет статусы и напоминает о сделке. База ведётся без ручного ввода.</p></div>
+      <div class="agent-item"><div class="mark">→</div><h3>Обучен под ваш бизнес</h3><p>Загружаю ваши услуги, цены и тон общения — агент отвечает как ваша команда, а не как общий бот.</p></div>
+      <div class="agent-item"><div class="mark">→</div><h3>Работает 24/7</h3><p>Принимает обращения ночью и в выходные — когда клиенты пишут, а вы не можете ответить.</p></div>
+    </div>
+    <div class="agent-channels">
+      <span class="lbl">Подключаю где угодно:</span>
+      <span class="chip"><span class="d"></span>Telegram</span>
+      <span class="chip"><span class="d"></span>WhatsApp</span>
+      <span class="chip"><span class="d"></span>Сайт</span>
+      <span class="chip"><span class="d"></span>CRM</span>
+    </div>
+    <div class="agent-cta"><a class="btn" href="#contact">Обсудить агента →</a></div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>04 · Почему я</div>
+      <h2>Личный подход при агентском качестве</h2>
+    </div>
+    <div class="why">
+      <div class="why-item"><span class="n">1</span><div><h3>Один ответственный за проект</h3><p>Общаетесь напрямую с тем, кто ведёт проект и отвечает за результат. Без цепочки посредников.</p></div></div>
+      <div class="why-item"><span class="n">2</span><div><h3>Демо до оплаты</h3><p>Сначала показываю готовый черновик сайта, и только после этого беру предоплату. Риск — на мне.</p></div></div>
+      <div class="why-item"><span class="n">3</span><div><h3>Прозрачная цена</h3><p>Точную стоимость называю до старта. Без скрытых доплат и сюрпризов в процессе.</p></div></div>
+      <div class="why-item"><span class="n">4</span><div><h3>Быстро</h3><p>Лендинг — за дни, магазин — за недели, а не кварталы. Срок фиксирую до старта.</p></div></div>
+      <div class="why-item"><span class="n">5</span><div><h3>Думаю про результат</h3><p>Собираю не просто страницу, а систему, которая приводит заявки.</p></div></div>
+      <div class="why-item"><span class="n">6</span><div><h3>Поддержка после сдачи</h3><p>Остаюсь на связи: обновления, правки, сопровождение. Поддержка — на постоянной основе.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="guarantees">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>05 · Гарантии</div>
+      <h2>Что я гарантирую</h2>
+    </div>
+    <div class="guar">
+      <div class="guar-item"><span class="badge">Правило 1</span><h3>Демо до предоплаты</h3><p>Сначала вы видите черновик сайта, потом платите. Не понравится — расходимся без обязательств.</p></div>
+      <div class="guar-item"><span class="badge">Правило 2</span><h3>Срок в договоре</h3><p>Фиксирую срок до старта и не растягиваю. Вы заранее знаете, когда получите результат.</p></div>
+      <div class="guar-item"><span class="badge">Правило 3</span><h3>Правки после сдачи</h3><p>Месяц бесплатных правок после запуска. Что-то не так — исправлю без доплат.</p></div>
+      <div class="guar-item"><span class="badge">Правило 4</span><h3>Всегда на связи</h3><p>Остаюсь на связи после запуска: поддержка, обновления, сопровождение проекта.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>06 · Работы</div>
+      <h2>Примеры работ</h2>
+    </div>
+    <div class="work-empty">
+      <div>
+        <h3>Раздел заполняется</h3>
+        <p>Первые кейсы уже в работе — здесь появятся готовые сайты с реальными результатами. Пока можно посмотреть живое демо.</p>
+      </div>
+      <a class="btn" href="https://t.me/vodovatov_web1">Запросить демо</a>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>07 · Процесс</div>
+      <h2>Как я работаю</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Заявка и бриф</h3><p>Вы описываете задачу, я задаю вопросы и называю стоимость.</p></div>
+      <div class="step"><div class="n">2</div><h3>Демо</h3><p>Собираю черновик и показываю его до предоплаты.</p></div>
+      <div class="step"><div class="n">3</div><h3>Договор и предоплата</h3><p>Составляю договор с фиксированным сроком, вы вносите предоплату 50%.</p></div>
+      <div class="step"><div class="n">4</div><h3>Сборка</h3><p>Довожу до результата: контент, адаптив, интеграции.</p></div>
+      <div class="step"><div class="n">5</div><h3>Запуск</h3><p>Выкладываю, настраиваю домен и остаюсь на связи.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>08 · FAQ</div>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>Сколько стоит сайт?</summary><p>От 6 500 ₽ — цена зависит от сложности. Точную стоимость называю после короткого брифа, ещё до предоплаты.</p></details>
+      <details><summary>Как быстро будет готов?</summary><p>Лендинг — за несколько дней, сайт с каталогом — 1–2 недели, интернет-магазин — 2–4 недели. Срок фиксирую до старта.</p></details>
+      <details><summary>Нужна ли предоплата?</summary><p>Да, 50% до старта, остальное — по готовности. Предоплата фиксирует взаимные обязательства.</p></details>
+      <details><summary>Что нужно от меня?</summary><p>Рассказать о бизнесе и прислать, что есть: тексты, фото, логотип. Остальное я соберу и оформлю.</p></details>
+      <details><summary>Вы делаете только сайты?</summary><p>Нет. Ещё ИИ-агентов и интеграции: чат-боты, обработка заявок, связки с CRM и мессенджерами.</p></details>
+      <details><summary>Кто оформляет домен и хостинг?</summary><p>Домен оформляется на вас — это ваш актив. Я настраиваю и подключаю. Хостинг подбираем под задачу.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px"><span class="dot"></span>08 · Заявка</div>
+        <h2>Оставить заявку</h2>
+        <p class="lead">Напишите, что нужно — сайт, агент или интеграция. Отвечу в течение дня, назову стоимость и срок.</p>
+        <form id="brief-form">
+          <div class="field"><label for="f-name">Имя</label><input id="f-name" type="text" placeholder="Как к вам обращаться"></div>
+          <div class="field"><label for="f-contact">Телефон или Telegram</label><input id="f-contact" type="text" placeholder="Куда ответить"></div>
+          <div class="field"><label for="f-need">Что нужно</label><textarea id="f-need" placeholder="Сайт, ИИ-агент, интеграция — пара слов о задаче"></textarea></div>
+          <label class="agree"><input id="f-agree" type="checkbox" required> Согласен на обработку персональных данных</label>
+          <button class="btn" type="submit">Отправить заявку →</button>
+          <p class="form-hint">Заявка уйдёт сразу, без перехода в Telegram. Или напишите напрямую — <a href="https://t.me/vodovatov_web1">@vodovatov_web1</a></p>
+        </form>
+      </div>
+      <div class="direct">
+        <h4>Контакты</h4>
+        <div class="direct-row"><span class="lbl">Telegram</span><a href="https://t.me/vodovatov_web1">@vodovatov_web1</a></div>
+        <div class="direct-row"><span class="lbl">Телефон</span><a href="tel:+79199951221">+7 919 995-12-21</a></div>
+        <div class="direct-row"><span class="lbl">VK</span><a href="https://vk.com/vodovatov_web">vk.com/vodovatov_web</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo"><img class="logo-mark" src="logo.png" alt="Vodovatov Web"><span class="logo-text">Vodovatov<span>Web</span></span></div>
+    <div class="muted">© 2026 Vodovatov Web — Александр Водоватов · @vodovatov_web1</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<script>
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    menu.classList.toggle('open');
+    burger.classList.toggle('active');
+  });
+  menu.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') {
+      menu.classList.remove('open');
+      burger.classList.remove('active');
+    }
+  });
+
+  var form = document.getElementById('brief-form');
+  if (form) form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    var contact = document.getElementById('f-contact').value.trim();
+    var need = document.getElementById('f-need').value.trim();
+    var agree = document.getElementById('f-agree');
+    var btn = form.querySelector('button[type="submit"]');
+    var hint = form.querySelector('.form-hint');
+    if (!contact && !need) return;
+    if (agree && !agree.checked) { if (hint) hint.textContent = 'Поставьте галочку согласия на обработку данных.'; return; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Отправка…'; }
+    fetch('/vodovatov/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, contact: contact, need: need })
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (btn) btn.disabled = false;
+      if (res && res.ok) {
+        form.reset();
+        if (btn) btn.textContent = 'Отправлено ✓';
+        if (hint) hint.textContent = 'Спасибо! Заявка отправлена, отвечу в течение дня.';
+      } else {
+        if (btn) btn.textContent = 'Отправить заявку →';
+        if (hint) hint.textContent = 'Не отправилось. Напишите напрямую — @vodovatov_web1';
+      }
+    }).catch(function(){
+      if (btn) btn.disabled = false;
+      if (btn) btn.textContent = 'Отправить заявку →';
+      if (hint) hint.textContent = 'Не отправилось. Напишите напрямую — @vodovatov_web1';
+    });
+  });
+
+  var plans = {
+    1:{name:'Лендинг · визитка',price:'6 500 ₽',term:'срок 3–5 дней',
+       inc:['Одностраничный сайт: о бизнесе, услугах, преимуществах и контактах','Дизайн под ваш бренд — цвета, шрифты, стиль','Адаптив: телефон, планшет, компьютер','Форма заявки и кнопки связи (Telegram, телефон, WhatsApp)','Базовое SEO — чтобы вас находили в поиске','Подключение домена и хостинга','Обучение: как самостоятельно менять тексты и фото','Месяц бесплатных правок после запуска'],
+       steps:['Заявка и бриф — узнаю задачу и называю цену','Демо — показываю черновик до предоплаты','Сборка — дизайн, тексты, адаптив','Запуск — выкладываю и проверяю на всех устройствах']},
+    2:{name:'Каталог-витрина',price:'23 500 ₽',term:'срок 1–2 недели',
+       inc:['Всё из «Лендинг · визитка»','Каталог товаров или услуг с фото и ценами','Карточки с описанием и характеристиками','Категории и фильтры для удобного поиска','Кнопка заявки у каждого товара','Без онлайн-оплаты — заказ по договорённости'],
+       steps:['Бриф и структура каталога','Демо с парой карточек до предоплаты','Наполнение: фото, описания, цены','Запуск и обучение обновлению каталога']},
+    3:{name:'Интернет-магазин',price:'от 50 000 ₽',term:'срок от 2 недель',
+       inc:['Всё из «Каталог-витрина»','Корзина и оформление заказа','Онлайн-оплата: ЮKassa, СБП, карты','Доставка: зоны и расчёт стоимости','Личный кабинет покупателя — заказы и статусы','Админка: добавление товаров, цен, остатков','Уведомления о заказах в Telegram'],
+       steps:['Бриф и точная смета','Прототип и демо до предоплаты','Сборка: каталог, корзина, оплата, доставка','Тест заказов и запуск']},
+    4:{name:'ИИ-агент · интеграция',price:'от 100 000 ₽',term:'срок от 3 недель',
+       inc:['ИИ-ассистент, который сам отвечает клиентам','Приём и обработка заявок 24/7','Уточняет детали и передаёт вам готовый лид','Связка с CRM и мессенджерами (Telegram, WhatsApp, VK)','Скрипты и сценарии под ваш бизнес','Обучение модели на ваших товарах и ответах'],
+       steps:['Бриф: какие вопросы закрывает агент','Сценарий и демо на тестовых данных','Обучение и связка с вашими системами','Запуск и контроль ответов']}
+  };
+
+  function openPlan(id){
+    var p = plans[id]; if(!p) return;
+    var html = '<div class="eyebrow"><span class="dot"></span>Детали услуги</div>'
+      + '<h3 class="m-title">' + p.name + '</h3>'
+      + '<div class="m-price">' + p.price + ' <span>' + p.term + '</span></div>'
+      + '<div class="m-sec">Что входит</div><ul class="m-list">'
+      + p.inc.map(function(x){return '<li>' + x + '</li>';}).join('')
+      + '</ul>'
+      + '<div class="m-sec">Как проходит работа</div><ol class="m-steps">'
+      + p.steps.map(function(x){return '<li>' + x + '</li>';}).join('')
+      + '</ol>'
+      + '<a class="btn m-cta" href="#contact">Оставить заявку</a>';
+    document.getElementById('modalBody').innerHTML = html;
+    document.getElementById('modal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closePlan(){
+    document.getElementById('modal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  var planBtns = document.querySelectorAll('.plan-btn');
+  for (var i = 0; i < planBtns.length; i++){
+    planBtns[i].addEventListener('click', function(){ openPlan(this.getAttribute('data-plan')); });
+  }
+  document.getElementById('modalClose').addEventListener('click', closePlan);
+  document.getElementById('modal').addEventListener('click', function(e){
+    if (e.target === this) closePlan();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePlan(); });
+  document.getElementById('modalBody').addEventListener('click', function(e){
+    if (e.target.tagName === 'A') closePlan();
+  });
+</script>
+</body>
+</html>
