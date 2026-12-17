@@ -453,18 +453,9 @@
     var hint = form.querySelector('.form-hint');
     if (!contact && !need) return;
     if (agree && !agree.checked) { if (hint) hint.textContent = 'Поставьте галочку согласия на обработку данных.'; return; }
-    // на GitHub Pages бэкенда нет — открываем Telegram с готовым сообщением
-    if (location.hostname.indexOf('github.io') !== -1) {
-      var tg = 'Заявка с сайта' + '\n'
-        + (name ? 'Имя: ' + name + '\n' : '')
-        + (contact ? 'Контакт: ' + contact + '\n' : '')
-        + (need ? 'Задача: ' + need : '');
-      if (hint) hint.textContent = 'Открываю Telegram с готовым сообщением — осталось нажать «Отправить».';
-      window.open('https://t.me/vodovatov_web1?text=' + encodeURIComponent(tg), '_blank');
-      return;
-    }
     if (btn) { btn.disabled = true; btn.textContent = 'Отправка…'; }
-    fetch('/vodovatov/submit', {
+    // Приём заявок работает на VPS; шлём напрямую туда (CORS на сервере разрешён).
+    fetch('https://144.31.187.35.nip.io:8443/vodovatov/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: name, contact: contact, need: need })
